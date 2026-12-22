@@ -1,0 +1,444 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – Cannabis Company</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; }
+        .sidebar { min-height: 100vh; background-color: #1a1e21; }
+        .sidebar a { color: #adb5bd; text-decoration: none; padding: 12px 20px; display: block; font-weight: 500; transition: all 0.2s; }
+        .sidebar a:hover, .sidebar a.active { color: #fff; background-color: #198754; border-radius: 4px; }
+        .card { border: none; border-radius: 10px; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .api-card-ok { border-left: 5px solid #198754; }
+        .api-card-warn { border-left: 5px solid #ffc107; }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <nav class="col-md-3 col-lg-2 d-md-block sidebar collapse p-3 text-white">
+            <div class="fs-4 fw-bold mb-4 pb-2 border-bottom border-secondary d-flex align-items-center">
+                <i class="bi bi-shield-check text-success me-2"></i> AdminPanel
+            </div>
+            <ul class="nav flex-column gap-1">
+                <li class="nav-item"><a href="#" class="active"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
+                <li class="nav-item"><a href="#"><i class="bi bi-people me-2"></i> Benutzerverwaltung</a></li>
+                <li class="nav-item"><a href="#"><i class="bi bi-share me-2"></i> API-Verbindungen</a></li>
+                <li class="nav-item"><a href="#"><i class="bi bi-box-seam me-2"></i> Produkte & Lager</a></li>
+                <li class="nav-item"><a href="#"><i class="bi bi-ticket-perforated me-2"></i> Support-Tickets</a></li>
+                <li class="nav-item"><a href="#"><i class="bi bi-gear me-2"></i> Einstellungen</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4">
+            
+            <!-- Top Navbar Bar -->
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-2 pb-3 mb-4 border-bottom">
+                <div>
+                    <h1 class="h2 m-0">System-Übersicht</h1>
+                    <small class="text-muted">Cannabis Company Management Console</small>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-light text-dark p-2 border">UTC: <strong id="clock">2026-08-07 14:15</strong></span>
+                    <button class="btn btn-outline-secondary position-relative">
+                        <i class="bi bi-bell"></i>
+                        <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
+                    </button>
+                    <div class="dropdown">
+                        <button class="btn btn-success dropdown-toggle" type="button" id="userMenu" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i> Rene Demir geborener Enstone
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">Profil</a></li>
+                            <li><a class="dropdown-item" href="#">Logs</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#">Abmelden</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Metric Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card p-3 bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted fw-normal m-0">Gesamtbenutzer</h6>
+                                <h3 class="mt-2 mb-0 fw-bold">1,245</h3>
+                            </div>
+                            <div class="fs-1 text-primary"><i class="bi bi-people"></i></div>
+                        </div>
+                        <small class="text-success mt-2 d-block"><i class="bi bi-arrow-up-right"></i> +12% diesen Monat</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted fw-normal m-0">Monatsumsatz</h6>
+                                <h3 class="mt-2 mb-0 fw-bold">€12,450</h3>
+                            </div>
+                            <div class="fs-1 text-success"><i class="bi bi-currency-euro"></i></div>
+                        </div>
+                        <small class="text-success mt-2 d-block"><i class="bi bi-arrow-up-right"></i> +8.5% zur Vorwoche</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted fw-normal m-0">Age-Gating Status</h6>
+                                <h3 class="mt-2 mb-0 fw-bold text-success">100% OK</h3>
+                            </div>
+                            <div class="fs-1 text-info"><i class="bi bi-shield-check"></i></div>
+                        </div>
+                        <small class="text-muted mt-2 d-block">18+ Filter aktiv</small>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3 bg-white">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="text-muted fw-normal m-0">Offene Tickets</h6>
+                                <h3 class="mt-2 mb-0 fw-bold text-warning">18</h3>
+                            </div>
+                            <div class="fs-1 text-warning"><i class="bi bi-life-preserver"></i></div>
+                        </div>
+                        <small class="text-danger mt-2 d-block">3 hohe Priorität</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media API Connections Widget -->
+            <div class="card mb-4">
+                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center py-3">
+                    <span><i class="bi bi-cpu me-2 text-primary"></i> Social-Media API Integritäts-Status</span>
+                    <button class="btn btn-sm btn-outline-primary" onclick="location.reload();"><i class="bi bi-arrow-repeat"></i> Status prüfen</button>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-light api-card-ok">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong>Meta Graph API</strong>
+                                    <span class="badge bg-success">200 OK</span>
+                                </div>
+                                <small class="text-muted d-block mt-2">Token-Restlaufzeit: <strong>54 Tage</strong></small>
+                                <small class="text-muted d-block">Scopes: instagram_basic, pages_read</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-light api-card-ok">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong>X API v2</strong>
+                                    <span class="badge bg-success">200 OK</span>
+                                </div>
+                                <small class="text-muted d-block mt-2">Auth: Bearer Token</small>
+                                <small class="text-muted d-block">Status: Verbindung aktiv</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="p-3 border rounded bg-light api-card-ok">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong>LinkedIn API</strong>
+                                    <span class="badge bg-success">200 OK</span>
+                                </div>
+                                <small class="text-muted d-block mt-2">Auth: OAuth 2.0</small>
+                                <small class="text-muted d-block">Status: Verbindung aktiv</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-8">
+                    <div class="card p-3 h-100">
+                        <h6 class="fw-bold mb-3">Umsatz & Registrierungs-Verlauf</h6>
+                        <canvas id="analyticsChart" height="120"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 h-100">
+                        <h6 class="fw-bold mb-3">Plattform-Verteilung</h6>
+                        <canvas id="platformChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Table Section -->
+            <div class="card">
+                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center py-3">
+                    <span><i class="bi bi-table me-2"></i> Neueste Registrierungen</span>
+                    <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                        <i class="bi bi-plus-lg"></i> Neuer Benutzer
+                    </button>
+                </div>
+                <div class="card-body">
+                    <!-- Search & Filter Bar -->
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <input type="text" class="form-control" placeholder="Benutzer suchen...">
+                        </div>
+                        <div class="col-md-3">
+                            <select class="form-select">
+                                <option selected>Alle Status anzeigen</option>
+                                <option>Aktiv</option>
+                                <option>Ausstehend</option>
+                                <option>Gesperrt</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>E-Mail</th>
+                                    <th>18+ Verifiziert</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Aktionen</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td><strong>Max Mustermann</strong></td>
+                                    <td>max@example.com</td>
+                                    <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Ja</span></td>
+                                    <td><span class="badge bg-success">Aktiv</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td><strong>Erika Musterfrau</strong></td>
+                                    <td>erika@example.com</td>
+                                    <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Ja</span></td>
+                                    <td><span class="badge bg-warning text-dark">Ausstehend</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td><strong>Rene Demir geborener Enstone</strong></td>
+                                    <td>rene@example.com</td>
+                                    <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Ja</span></td>
+                                    <td><span class="badge bg-success">Aktiv</span></td>
+                                    <td class="text-end">
+                                        <button class="btn btn-sm btn-outline-secondary me-1"><i class="bi bi-pencil"></i></button>
+                                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<!-- Modal: Neuer Benutzer -->
+<div class="modal fade" id="addUserModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Neuen Benutzer anlegen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">E-Mail-Adresse</label>
+                        <input type="email" class="form-control" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="ageCheck" checked>
+                        <label class="form-check-label" for="ageCheck">Altersverifikation (18+) bestätigt</label>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                <button type="button" class="btn btn-success">Speichern</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap & JS Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // 1. Line Chart Setup (Umsatz & Registrierungen)
+    const ctx1 = document.getElementById('analyticsChart').getContext('2d');
+    new Chart(ctx1, {
+        type: 'line',
+        data: {
+            labels: ['Mai', 'Juni', 'Juli', 'August'],
+            datasets: [{
+                label: 'Umsatz (€)',
+                data: [8200, 9500, 11200, 12450],
+                borderColor: '#198754',
+                backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                fill: true,
+                tension: 0.3
+            }, {
+                label: 'Registrierungen',
+                data: [320, 450, 600, 750],
+                borderColor: '#0d6efd',
+                tension: 0.3
+            }]
+        }
+    });
+
+    // 2. Pie Chart Setup (Plattform Verteilung)
+    const ctx2 = document.getElementById('platformChart').getContext('2d');
+    new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+            labels: ['Instagram / Meta', 'X (Twitter)', 'LinkedIn', 'Direkt'],
+            datasets: [{
+                data: [45, 25, 20, 10],
+                backgroundColor: ['#e1306c', '#000000', '#0a66c2', '#198754']
+            }]
+        }
+    });
+</script>
+
+</body>
+</html><style>body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.sidebar {
+    min-height: 100vh;
+    background-color: #1a1e21;
+}
+
+.sidebar a {
+    color: #adb5bd;
+    text-decoration: none;
+    padding: 12px 20px;
+    display: block;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    color: #fff;
+    background-color: #198754;
+    border-radius: 4px;
+}
+
+.card {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.api-card-ok {
+    border-left: 5px solid #198754;
+}
+
+.api-card-warn {
+    border-left: 5px solid #ffc107;
+}</style><script>document.addEventListener('DOMContentLoaded', function () {
+    // Live-Uhrzeit aktualisieren
+    function updateClock() {
+        const now = new Date();
+        const year = now.getUTCFullYear();
+        const month = String(now.getUTCMonth() + 1).padStart(2, '0');
+        const day = String(now.getUTCDate()).padStart(2, '0');
+        const hours = String(now.getUTCHours()).padStart(2, '0');
+        const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+        
+        const clockElement = document.getElementById('clock');
+        if (clockElement) {
+            clockElement.textContent = `${year}-${month}-${day} ${hours}:${minutes}`;
+        }
+    }
+    
+    updateClock();
+    setInterval(updateClock, 60000); // Jede Minute aktualisieren
+
+    // 1. Line Chart Setup (Umsatz & Registrierungen)
+    const ctx1 = document.getElementById('analyticsChart');
+    if (ctx1) {
+        new Chart(ctx1.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Mai', 'Juni', 'Juli', 'August'],
+                datasets: [{
+                    label: 'Umsatz (€)',
+                    data: [8200, 9500, 11200, 12450],
+                    borderColor: '#198754',
+                    backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                    fill: true,
+                    tension: 0.3
+                }, {
+                    label: 'Registrierungen',
+                    data: [320, 450, 600, 750],
+                    borderColor: '#0d6efd',
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    // 2. Pie / Doughnut Chart Setup (Plattform-Verteilung)
+    const ctx2 = document.getElementById('platformChart');
+    if (ctx2) {
+        new Chart(ctx2.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Instagram / Meta', 'X (Twitter)', 'LinkedIn', 'Direkt'],
+                datasets: [{
+                    data: [45, 25, 20, 10],
+                    backgroundColor: ['#e1306c', '#000000', '#0a66c2', '#198754']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+});</script>
